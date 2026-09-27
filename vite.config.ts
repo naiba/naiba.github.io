@@ -92,8 +92,8 @@ const siteConfig = {
 }
 
 const domains = [
+  '🤡.fm',
   '5.nu',
-  'rekt.im',
   'uselessclass.net',
   'lajilao.com',
   'letshithappen.com',
