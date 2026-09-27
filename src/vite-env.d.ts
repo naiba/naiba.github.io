@@ -22,6 +22,7 @@ declare module 'virtual:site-config' {
     repo: string
     desc: BiText
     icon: string
+    language: string
   }
 
   interface SiteConfig {
