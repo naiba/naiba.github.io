@@ -11,8 +11,8 @@ function detectLang(): Lang {
 function langTitle(lang: Lang): string {
   const c = siteConfig
   return lang === 'zh'
-    ? `${c.nameEn} (${c.name}) - ${c.jobTitle} & Open Source Developer`
-    : `${c.nameEn} - ${c.jobTitle} & Open Source Developer`
+    ? `${c.name} / ${c.nameEn}`
+    : `${c.nameEn}`
 }
 
 let currentLang: Lang = detectLang()

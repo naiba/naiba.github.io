@@ -2,6 +2,7 @@ import { defineConfig, type Plugin } from 'vite'
 import { writeFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import react from '@vitejs/plugin-react'
+import { contactEmail, selectedProjects } from './src/profile'
 
 const siteConfig = {
   name: '奶爸',
@@ -9,11 +10,11 @@ const siteConfig = {
   siteUrl: 'https://nai.ba',
   avatar: '/avatar.jpg',
   ogImage: 'https://nai.ba/avatar.jpg',
-  description: 'naiba (奶爸) - Web3 Builder & Open Source Developer. Creator of Nezha Monitoring. Domainer, remote worker, building things on the internet.',
-  keywords: 'naiba, 奶爸, Web3, open source, Nezha Monitoring, 哪吒监控, developer, domainer',
-  jobTitle: 'Web3 Builder',
-  knowsAbout: ['Web3', 'Open Source', 'Server Monitoring', 'Domain Names', 'Go', 'TypeScript'],
-  themeColor: '#f4f2e9',
+  description: 'naiba (奶爸). Creator of Nezha Monitoring. Working on CloudCode, Bonds and Solitudes. Software projects and personal writing.',
+  keywords: 'naiba, 奶爸, full-stack engineer, CloudCode, Nezha Monitoring, 哪吒监控, Bonds, Solitudes, open source',
+  jobTitle: 'Full-stack Engineer',
+  knowsAbout: ['Software Architecture', 'AI Workflows', 'Open Source', 'Server Monitoring', 'Web3', 'Go', 'TypeScript'],
+  themeColor: '#ffffff',
   social: {
     github: 'https://github.com/naiba',
     twitter: 'https://x.com/0xnaiba',
@@ -148,7 +149,7 @@ function encodeDomainsPlugin(): Plugin {
 
 function htmlMetaPlugin(): Plugin {
   const c = siteConfig
-  const title = `${c.nameEn} - ${c.jobTitle} & Open Source Developer`
+  const title = `${c.nameEn} (奶爸)`
   const sameAs = [c.social.github, c.social.twitter, c.social.blog].filter(Boolean)
 
   const softwareEntities = c.projects.map(p => {
@@ -175,7 +176,7 @@ function htmlMetaPlugin(): Plugin {
         '@id': `${c.siteUrl}/#website`,
         url: `${c.siteUrl}/`,
         name: c.nameEn,
-        description: `${c.jobTitle} & Open Source Developer`,
+        description: `Software projects and personal writing`,
         inLanguage: ['zh-CN', 'en-US'],
         publisher: { '@id': `${c.siteUrl}/#person` },
       },
@@ -229,19 +230,17 @@ function htmlMetaPlugin(): Plugin {
     ],
   }, null, 2)
 
-  const noscriptBio = c.bio
-    .filter(b => !b.dynamic)
-    .map(b => `          <li>${b.icon} ${b.text.en}</li>`)
-    .join('\n')
+  const noscriptBio = '<li>Building since 2016. Working remotely since 2020.</li><li>Nezha Monitoring, CloudCode, Bonds and Solitudes.</li>'
 
-  const noscriptProjects = c.projects
-    .map(p => `          <li><a href="https://github.com/${p.repo}">${p.name.en}</a> - ${p.desc.en}</li>`)
+  const noscriptProjects = selectedProjects
+    .map(p => `          <li><a href="${p.href}">${p.name.en}</a> - ${p.description.en}</li>`)
     .join('\n')
 
   const noscriptSocial = [
     c.social.github ? `<a href="${c.social.github}">GitHub</a>` : '',
     c.social.twitter ? `<a href="${c.social.twitter}">Twitter</a>` : '',
     c.social.blog ? `<a href="${c.social.blog}">Blog</a>` : '',
+    `<a href="mailto:${contactEmail}">${contactEmail}</a>`,
   ].filter(Boolean).join(' |\n          ')
 
   return {
@@ -264,7 +263,7 @@ function htmlMetaPlugin(): Plugin {
         '__NOSCRIPT_SOCIAL__': noscriptSocial,
         '__NOSCRIPT_NAME__': c.name,
         '__NOSCRIPT_NAME_EN__': c.nameEn,
-        '__NOSCRIPT_JOB__': `${c.jobTitle} &amp; Open Source Developer`,
+        '__NOSCRIPT_JOB__': `Software projects and personal writing`,
         '__NOSCRIPT_ALT__': `${c.nameEn} - ${c.jobTitle}`,
         '__HTML_LANG__': 'en',
       }
