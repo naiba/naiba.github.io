@@ -112,3 +112,16 @@ test('Nezha leads, CloudCode follows, and other projects stay secondary', async 
   await expect(page.locator('.secondary-project').first()).toContainText('Bonds')
   await expect(page.locator('.secondary-project').last()).toContainText('Solitudes')
 })
+
+// The footer should identify the author and social account, not promote a domain.
+test('footer contains only copyright and social link in both languages', async ({ page }) => {
+  await page.goto('/')
+  const footer = page.locator('.site-footer')
+  for (const language of ['en', 'zh']) {
+    if (language === 'zh') await page.getByRole('button', { name: '切换到中文' }).click()
+    await expect(footer.locator(':scope > *')).toHaveCount(2)
+    await expect(footer.locator('span')).toHaveText(`© ${new Date().getFullYear()} naiba`)
+    await expect(footer.locator('a')).toHaveAttribute('href', 'https://x.com/0xnaiba')
+    await expect(footer.locator('a')).toHaveText('X / @0xnaiba')
+  }
+})

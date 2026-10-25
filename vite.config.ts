@@ -76,10 +76,6 @@ const siteConfig = {
       language: 'Go',
     },
   ],
-  tagline: {
-    zh: '<highlight>letshithappen.com</highlight>',
-    en: '<highlight>letshithappen.com</highlight>',
-  },
   footer: {
     zh: 'Keep building <heart />',
     en: 'Keep building <heart />',
@@ -97,7 +93,6 @@ const domains = [
   '5.nu',
   'uselessclass.net',
   'lajilao.com',
-  'letshithappen.com',
   'magua.net',
   'makeshithappen.xyz',
   'meatbag.co',

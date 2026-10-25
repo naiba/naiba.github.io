@@ -42,7 +42,7 @@ function App() {
           <div className="personal-links"><div className="writing-heading"><a href={config.social.blog} target="_blank" rel="noopener noreferrer">lifelonglearn.ing<Arrow /></a><span>{zh ? '工作、技术和生活记录' : 'Work, technology and life'}</span></div><div className="contact-note"><a href={`mailto:${contactEmail}`}>{contactEmail}<Arrow /></a></div></div>
         </section>
       </div>
-      <footer className="site-footer"><span>© {new Date().getFullYear()} naiba</span><span>letshithappen.com</span><a href={config.social.twitter} target="_blank" rel="noopener noreferrer">X / @0xnaiba<Arrow /></a></footer>
+      <footer className="site-footer"><span>© {new Date().getFullYear()} naiba</span><a href={config.social.twitter} target="_blank" rel="noopener noreferrer">X / @0xnaiba<Arrow /></a></footer>
     </div>
   )
 }

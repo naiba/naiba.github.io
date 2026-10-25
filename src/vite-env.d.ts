@@ -44,7 +44,6 @@ declare module 'virtual:site-config' {
     bio: BioItem[]
     startDates: Record<string, string>
     projects: Project[]
-    tagline: BiText
     footer: BiText
     sections: Record<string, BiText>
     blogLabel: BiText
