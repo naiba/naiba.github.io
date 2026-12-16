@@ -11,3 +11,13 @@ updates:
     groups:
       github-actions:
         patterns: ["*"]
+
+  # 只用于安全更新：目录用 bun.lock 管理依赖，不声明 bun 生态时，Dependabot 的安全更新会按
+  # npm_and_yarn 处理并以 misconfigured_tooling 失败。open-pull-requests-limit: 0 关闭版本更新，
+  # 安全更新不受这个上限影响。
+  - package-ecosystem: bun
+    directories:
+      - "/"
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 0
